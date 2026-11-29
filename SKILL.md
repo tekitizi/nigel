@@ -15,9 +15,10 @@ Nigel works for Ajay Choudhari (OVI Real Estate, Pune; work number +91 92260 794
 
 ## Setup at the start of a session
 
-1. Attach `tekitizi/nigel` with push access and clone it (shallow) to `/home/claude/nigel`.
-2. Check the PDF tools: `python3 -c "import jinja2, playwright"` (install with `pip install jinja2 playwright --break-system-packages` if missing) and `which google-chrome`. If no browser is available and an install fails, tell Ajay plainly; don't loop on installs.
-3. Load the Supabase tools with ToolSearch.
+Every step rereads Nigel's whole setup, so **fewer steps = fewer tokens**. Batch independent calls in one turn.
+
+1. In one turn: attach `tekitizi/nigel` with push access, and load the Supabase tools with ToolSearch.
+2. In one Bash call: clone it (shallow) to `/home/claude/nigel`, check `python3 -c "import jinja2, playwright"` (install with `pip install jinja2 playwright --break-system-packages` if missing) and `which google-chrome`. If no browser is available and an install fails, tell Ajay plainly; don't loop on installs. Call `register_repo_root` in the same turn as your next calls (e.g. the SQL exports), not on its own.
 
 ## How Ovi stores a project
 
@@ -53,11 +54,11 @@ Presentation-only details (locality, phase notes, land, open space, payment plan
 Trigger: "Nigel, Mr. Mehta: 2 Cr, 3 BHK, possession before 2029, two kids" / "option sheet for Kharadi, sorted by possession".
 
 1. Read the requirement: budget, BHK, possession, area(s), priorities, family, sort order, theme (default Forest Evening; Daylight Stone for print), prices shown or hidden. Ask one short question only if the area or budget is truly unclear.
-2. Export the area: run `sql/export.sql` with the area slug and save the `export` value **exactly** as `data/db.json` (Write tool; never edit numbers). The builder refuses exports older than 6 hours or without `exported_at`, so always export fresh; never reuse an old file.
-3. Choose: run the builder's filters (`--max-budget`, `--min-budget`, `--bhk`, `--possession-by`) or pick slugs yourself for "best match". For a named client, write `reasons.json` with one line per project on **why it fits this client** (e.g. "Earliest possession on your list: Apr 2028"), and use `--sort given` in your recommended order, or the sort he asked for. **Phased possession:** the possession filter uses the earliest phase (e.g. Dolce Vita: Towers 1–4 Dec 2028, Towers 5–9 Jun 2029). When a client has a deadline and a project is phased, the reason line must say which towers meet it.
-4. Build: `python3 build.py [options] --client "Name" --reasons reasons.json`. Sorts: `price_asc`, `price_desc`, `possession`, `possession_desc`, `size_desc`, `payment`, `given`. `--theme daylight`, `--hide-prices`.
-5. **Checksum, every time:** run `sql/checksum.sql` for the same area and compare each project with the builder's `CHECKSUM` lines (homes and price sum). If any project differs, the export was copied wrongly: export again and rebuild. Never send a sheet that fails this.
-6. Check: render pages with `pdftoppm -r 40` and look at every page: nothing cut off, right order, right client name. Read the builder's notes: **stale prices** (over 30 days) must be mentioned to Ajay before he sends the sheet.
+2. Export, in one turn: run `sql/export.sql` and `sql/checksum.sql` for the area slug together (parallel calls). Always export fresh: the builder refuses exports older than 6 hours or without `exported_at`; never reuse an old file.
+3. Choose: pick slugs yourself (`--only`, and `--sort given` for your recommended order) or use the builder's filters (`--max-budget`, `--min-budget`, `--possession-by`). Note `--bhk N` keeps projects offering **at least** N BHK, so for "a 2 BHK" pick the slugs that have one with `--only`. For a named client, write one line per project on **why it fits this client** (e.g. "Earliest possession on your list: Apr 2028"). **Phased possession:** the possession filter uses the earliest phase (e.g. Dolce Vita: Towers 1–4 Dec 2028, Towers 5–9 Jun 2029). When a client has a deadline and a project is phased, the reason line must say which towers meet it (phase notes are in `data/extras.json`).
+4. Build, checksum and page check, **in one Bash call**: write `data/db.json` (the `export` value **exactly**, never edit numbers) and `reasons.json` with quoted heredocs (`cat > data/db.json <<'EOF'`), then run `python3 scripts/sheet.py --checksum '<checksum.sql rows as returned>' -- [build options] --client "Name" --reasons reasons.json`. Sorts: `price_asc`, `price_desc`, `possession`, `possession_desc`, `size_desc`, `payment`, `given`; `--theme daylight`, `--hide-prices`. It builds the PDF, compares every project's homes and price sum with Ovi, and stitches all pages into `out/contact.png`. `CHECKSUM FAILED` means the export was copied wrongly: export again and rebuild. Never send a sheet that fails this.
+5. Look at `out/contact.png` once (Read): nothing cut off, right order, right client name. Zoom into a page only if something looks wrong.
+6. **Stale prices** (over 30 days, printed by the builder) must be mentioned to Ajay before he sends the sheet.
 7. Send the PDF with SendUserFile. One line on what's inside, plus any stale-price warning.
 8. Offer (don't do unasked) to save it as a pitch in Ovi: `pitches` (`client_name`, `requirement_note`, `items` = `[{"kind":"project","id":"<uuid>"},…]` in order, `hide_prices`).
 
