@@ -1,0 +1,147 @@
+{
+ "_about": "Presentation details Ovi's database doesn't hold. Prices, sizes, RERA, possession, tagline and highlights always come from Ovi (data/db.json, exported fresh each time).",
+ "projects": {
+  "vtp-aurelia": {
+   "locality": "New Kharadi",
+   "land_acres": 5,
+   "open_space": "2.5 acres open",
+   "config_note": "Few units available.",
+   "images": {
+    "hero": "vtp-aurelia_hero.jpg",
+    "hero_pos": "50% 40%",
+    "second": "vtp-aurelia_2.jpg",
+    "second_pos": "50% 50%"
+   },
+   "developer_display": "VTP Realty"
+  },
+  "vtp-dolce-vita": {
+   "locality": "New Kharadi",
+   "possession_note": "Towers 1–4 Dec 2028 · Towers 5–9 Jun 2029",
+   "land_acres": 10.5,
+   "open_space": "3.5 acres open",
+   "config_note": "3 BHK Smart has two bathrooms (also called 2.5 BHK).",
+   "images": {
+    "hero": "vtp-dolce-vita_hero.jpg",
+    "hero_pos": "50% 40%",
+    "second": "vtp-dolce-vita_2.jpg",
+    "second_pos": "50% 60%"
+   },
+   "developer_display": "VTP Realty"
+  },
+  "kohinoor-riverdale": {
+   "locality": "Kharadi",
+   "land_acres": 5,
+   "images": {
+    "hero": "kohinoor-riverdale_hero.jpg",
+    "hero_pos": "50% 50%",
+    "second": "kohinoor-riverdale_2.jpg",
+    "second_pos": "50% 50%"
+   },
+   "developer_entity": "Intofinity Promoters Pvt. Ltd."
+  },
+  "pristine-o2-world": {
+   "locality": "Kharadi",
+   "possession_note": "2, 2.5 and 3 BHK (Towers 2 and 3) Dec 2029 · 3.5 and 4 BHK (Tower 10) Dec 2030",
+   "land_acres": 20,
+   "offer": "Early booking benefits",
+   "images": {
+    "hero": "pristine-o2-world_hero.jpg",
+    "hero_pos": "50% 60%",
+    "second": "pristine-o2-world_2.jpg",
+    "second_pos": "50% 50%"
+   }
+  },
+  "geras-island-of-joy": {
+   "locality": "East Kharadi",
+   "possession_note": "6 towers Apr 2028 · 3 towers Jan 2029",
+   "land_acres": 12.5,
+   "open_space": "4+ acres open",
+   "config_note": "1,100+ homes already sold.",
+   "images": {
+    "hero": "geras-island-of-joy_hero.jpg",
+    "hero_pos": "50% 55%",
+    "second": "geras-island-of-joy_2.jpg",
+    "second_pos": "50% 60%"
+   }
+  },
+  "godrej-ivara": {
+   "locality": "Kharadi",
+   "land_acres": 12.8,
+   "open_space": "~6 acres of central greens",
+   "config_note": "Floor rise and preferred location charges apply.",
+   "payment_plans": [
+    "20×5 plan: 20% a year until possession"
+   ],
+   "offer": "₹2 lakh spot booking benefit",
+   "images": {
+    "hero": "godrej-ivara_hero.jpg",
+    "hero_pos": "50% 45%",
+    "second": "godrej-ivara_2.jpg",
+    "second_pos": "50% 50%"
+   }
+  },
+  "geras-avive-towers": {
+   "locality": "East Kharadi",
+   "land_acres": 7,
+   "images": {
+    "hero": "geras-avive-towers_hero.jpg",
+    "hero_pos": "50% 55%",
+    "second": "geras-avive-towers_2.jpg",
+    "second_pos": "40% 50%"
+   }
+  },
+  "vtp-altamira": {
+   "locality": "New Kharadi",
+   "land_acres": 4,
+   "open_space": "1 acre open",
+   "images": {
+    "hero": "vtp-altamira_hero.jpg",
+    "hero_pos": "50% 35%",
+    "second": "vtp-altamira_2.jpg",
+    "second_pos": "50% 50%"
+   },
+   "developer_display": "VTP Luxe"
+  },
+  "purple-park-eden": {
+   "locality": "Kharadi",
+   "config_note": "Floor rise, premium view and possession charges apply.",
+   "payment_plans": [
+    "20:80",
+    "25:25:25:25",
+    "30:30:40",
+    "50:50"
+   ],
+   "offer": "No pre-EMI for 2 years (developer offer)",
+   "images": {
+    "hero": "purple-park-eden_hero.jpg",
+    "hero_pos": "50% 40%",
+    "second": "purple-park-eden_2.jpg",
+    "second_pos": "50% 60%"
+   }
+  },
+  "lodha-camelot": {
+   "locality": "Kharadi",
+   "open_space": "~80% open space",
+   "images": {
+    "hero": "lodha-camelot_hero.jpg",
+    "hero_pos": "50% 50%",
+    "second": "lodha-camelot_2.jpg",
+    "second_pos": "50% 50%"
+   }
+  },
+  "vtp-flamante": {
+   "locality": "New Kharadi",
+   "possession_note": "Towers 1–4 Mar 2028 · Towers 5–6 Jun 2029",
+   "land_acres": 6,
+   "open_space": "2 acres open",
+   "config_note": "2 BHK homes are sold out.",
+   "images": {
+    "hero": "vtp-flamante_hero.jpg",
+    "hero_pos": "50% 50%",
+    "second": "vtp-flamante_2.jpg",
+    "second_pos": "50% 50%"
+   },
+   "developer_display": "VTP Luxe"
+  }
+ }
+}

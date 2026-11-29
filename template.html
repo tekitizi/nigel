@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en" data-theme="{{ theme }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+/* Fonts: Ovi's pairing. Cormorant Garamond for display, Jost for text. Inter only as a fallback for the ₹ sign. */
+@font-face{font-family:"Jost";font-weight:300;src:url("fonts/jost-latin-300-normal.woff2")}
+@font-face{font-family:"Jost";font-weight:400;src:url("fonts/jost-latin-400-normal.woff2")}
+@font-face{font-family:"Jost";font-weight:500;src:url("fonts/jost-latin-500-normal.woff2")}
+@font-face{font-family:"Cormorant";font-weight:300;src:url("fonts/cormorant-garamond-latin-300-normal.woff2")}
+@font-face{font-family:"Cormorant";font-weight:400;src:url("fonts/cormorant-garamond-latin-400-normal.woff2")}
+@font-face{font-family:"Cormorant";font-weight:500;src:url("fonts/cormorant-garamond-latin-500-normal.woff2")}
+@font-face{font-family:"Cormorant";font-weight:400;font-style:italic;src:url("fonts/cormorant-garamond-latin-400-italic.woff2")}
+
+/* Forest Evening (default) and Daylight Stone, value for value from Ovi's src/lib/palettes.ts */
+:root{
+  --night:#0F1714; --deep:#16211D; --ultra:#24342D; --night-rgb:15 23 20;
+  --light:237 230 216; --accent:201 151 92; --leaf:72 124 74;
+  --ui:"Jost","Inter",system-ui,sans-serif; --display:"Cormorant","Inter",serif;
+}
+html[data-theme=daylight]{--night:#EFE9DE;--deep:#E5DDCE;--ultra:#C7D3C1;--night-rgb:239 233 222;--light:27 42 34;--accent:150 104 52}
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--night)}
+body{font-family:var(--ui);color:rgb(var(--light));-webkit-print-color-adjust:exact;print-color-adjust:exact;font-weight:300}
+.page{width:794px;height:1123px;position:relative;overflow:hidden;page-break-after:always;break-after:page;background:var(--night)}
+.page:last-child{page-break-after:auto;break-after:auto}
+.label{font:500 10.5px/1.3 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:rgb(var(--light)/.72)}
+.accent{color:rgb(var(--accent))}
+.dim{color:rgb(var(--light)/.72)}
+.num{font-variant-numeric:tabular-nums lining-nums}
+.rule{height:1px;background:rgb(var(--light)/.2)}
+
+/* Running foot on every inner page */
+.foot{position:absolute;left:48px;right:48px;bottom:26px;display:flex;justify-content:space-between;align-items:center;font:400 9.5px/1 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--light)/.6)}
+.foot .mark{display:flex;align-items:center;gap:10px}
+
+/* Cover */
+.cover img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:{{ cover_pos }}}
+.cover .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 24%,rgb(var(--night-rgb)/0) 42%,rgb(var(--night-rgb)/.88) 70%,var(--night) 100%)}
+.cover .top{position:absolute;top:48px;left:56px;right:56px;display:flex;justify-content:space-between;align-items:center}
+.cover .body{position:absolute;left:56px;right:56px;bottom:72px}
+.cover h1{font:300 84px/0.95 var(--display);margin:14px 0 18px;letter-spacing:-.01em}
+.cover h1 em{font-style:italic;font-weight:400}
+.cover .sub{font:300 17px/1.5 var(--ui);max-width:520px;color:rgb(var(--light)/.86)}
+.cover .by{margin-top:34px;display:flex;gap:28px}
+.cover .by div{border-top:1px solid rgb(var(--accent)/.7);padding-top:10px;min-width:150px}
+.cover .by b{display:block;font:400 15px/1.4 var(--ui);color:rgb(var(--light));margin-top:4px}
+
+/* Overview */
+.ov{padding:64px 56px 0}
+.ov h2,.sum h2{font:300 52px/1 var(--display);margin:12px 0 18px}
+.ov .intro{font:300 15px/1.65 var(--ui);max-width:600px;color:rgb(var(--light)/.82)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:28px 0 26px;border-top:1px solid rgb(var(--light)/.2);border-bottom:1px solid rgb(var(--light)/.2)}
+.stats div{padding:18px 0 18px 18px;border-left:1px solid rgb(var(--light)/.2)}
+.stats div:first-child{border-left:0;padding-left:0}
+.stats b{display:block;font:300 21px/1.2 var(--ui);white-space:nowrap;margin-top:8px;color:rgb(var(--light))}
+.index{width:100%;border-collapse:collapse}
+.index td{padding:8px 0;border-bottom:1px solid rgb(var(--light)/.14);vertical-align:baseline;font:300 13.5px/1.35 var(--ui)}
+.index td.n{width:40px;color:rgb(var(--accent));font:400 12px var(--ui);letter-spacing:.1em}
+.index td.nm{font:400 18px/1.15 var(--display)}
+.index td.nm small{display:block;font:300 11.5px/1.4 var(--ui);color:rgb(var(--light)/.6);letter-spacing:.02em;margin-top:2px}
+.index td.r{text-align:right;white-space:nowrap}
+
+/* Project page */
+.hero{position:absolute;top:0;left:0;width:794px;height:430px}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.42) 0%,rgba(0,0,0,0) 22%,rgb(var(--night-rgb)/0) 62%,var(--night) 100%)}
+.hero .tag{position:absolute;top:30px;left:48px;right:48px;z-index:1;display:flex;justify-content:space-between}
+.pj{position:absolute;top:372px;left:48px;right:48px;bottom:56px;display:flex;flex-direction:column}
+.pj .eyebrow{display:flex;gap:14px;align-items:center}
+.pj h2{font:300 50px/1 var(--display);margin:10px 0 8px;letter-spacing:-.005em}
+.pj .best{font:italic 400 20px/1.3 var(--display);color:rgb(var(--accent))}
+.facts{display:flex;margin:20px 0 6px;border-top:1px solid rgb(var(--light)/.2);border-bottom:1px solid rgb(var(--light)/.2)}
+.facts div{flex:1 1 0;padding:12px 0 12px 14px;border-left:1px solid rgb(var(--light)/.2);min-width:0}
+.facts div:first-child{border-left:0;padding-left:0}
+.facts b{display:block;font:400 15px/1.3 var(--ui);margin-top:6px;color:rgb(var(--light))}
+.facts b.big{font:300 21px/1.1 var(--ui)}
+.facts b.sm{font-size:12.5px}
+.pnote{font:300 11.5px/1.5 var(--ui);color:rgb(var(--light)/.66);margin:2px 0 0}
+.cols{display:flex;gap:30px;margin-top:20px;flex:1;min-height:0}
+.cols .l{flex:1 1 0;min-width:0}
+.cols .side{width:282px;flex:0 0 282px;display:flex;flex-direction:column;gap:16px}
+.homes{width:100%;border-collapse:collapse}
+.homes th{font:500 9.5px/1 var(--ui);letter-spacing:.18em;text-transform:uppercase;color:rgb(var(--light)/.6);text-align:left;padding:0 0 9px;border-bottom:1px solid rgb(var(--light)/.42)}
+.homes td{font:300 13.5px/1.3 var(--ui);padding:8px 0;border-bottom:1px solid rgb(var(--light)/.13)}
+.homes .r{text-align:right;white-space:nowrap}
+.homes td.p{font:400 14px var(--ui)}
+.homes td small{display:block;font:300 10.5px/1.3 var(--ui);color:rgb(var(--accent))}
+.cnote{font:300 11.5px/1.5 var(--ui);color:rgb(var(--light)/.66);margin-top:10px}
+.shot{height:178px;width:100%;object-fit:cover;display:block}
+.hl{list-style:none;margin:0;padding:0}
+.hl li{position:relative;padding:0 0 9px 18px;font:300 12.5px/1.45 var(--ui);color:rgb(var(--light)/.9)}
+.hl li::before{content:"";position:absolute;left:0;top:6px;width:6px;height:6px;border-radius:50%;background:rgb(var(--accent))}
+.plans{border-top:1px solid rgb(var(--accent)/.55);padding-top:10px}
+.plans p{margin:6px 0 0;font:300 12.5px/1.45 var(--ui)}
+
+/* Summary */
+.sum{padding:64px 48px 0}
+.st{width:100%;border-collapse:collapse;margin-top:14px}
+.st th{font:500 9px/1.2 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--light)/.6);text-align:left;padding:0 8px 10px 0;border-bottom:1px solid rgb(var(--light)/.42)}
+.st td{font:300 12px/1.35 var(--ui);padding:10px 8px 10px 0;border-bottom:1px solid rgb(var(--light)/.13);vertical-align:top}
+.st td.nm{font:400 16px/1.2 var(--display)}
+.st td.nm small{display:block;font:300 10.5px/1.4 var(--ui);color:rgb(var(--light)/.6);margin-top:2px}
+.st td.best{font:italic 400 13.5px/1.3 var(--display);color:rgb(var(--accent))}
+.st .r{text-align:right;white-space:nowrap}
+.legal{font:300 10.5px/1.55 var(--ui);color:rgb(var(--light)/.6);margin-top:20px;max-width:640px}
+
+/* Back page */
+.back{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(ellipse at 50% 30%,var(--ultra) 0%,var(--deep) 45%,var(--night) 100%)}
+.back h3{font:300 54px/1.05 var(--display);margin:42px 0 12px}
+.back h3 em{font-style:italic}
+.back .who{margin-top:34px;border-top:1px solid rgb(var(--accent)/.7);padding-top:18px;min-width:300px}
+.back .who b{display:block;font:400 22px/1.4 var(--display)}
+.back .who .ph{font:400 20px/1.6 var(--ui);letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+{# ---------- OVI mark: circle, isosceles V, bar ---------- #}
+{% macro mark(w=66, color=None) -%}{% set color = color or ink %}
+<svg width="{{ w }}" height="{{ (w*108/246)|round(1) }}" viewBox="0 -2 246 108" role="img" aria-label="OVI"><circle cx="51.5" cy="50" r="51.5" fill="{{ color }}"/><polygon points="114,0 202,0 158,104" fill="{{ color }}"/><rect x="216" y="0" width="30" height="100" fill="{{ color }}"/></svg>
+{%- endmacro %}
+{% macro foot(n) -%}
+<div class="foot"><span class="mark">{{ mark(30, ink_soft) }} {{ area }} · Under construction</span><span>{% if show_prices %}Prices as on the dates shown · {% endif %}{{ "%02d"|format(n) }}</span></div>
+{%- endmacro %}
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <img class="bg" src="img/{{ cover_img }}" alt="">
+  <div class="shade"></div>
+  <div class="top">
+    <div style="display:flex;align-items:center;gap:14px">{{ mark(78, "#EDE6D8") }}<span class="label" style="color:#EDE6D8">Real Estate</span></div>
+    <span class="label" style="color:#EDE6D8">{{ edition }}</span>
+  </div>
+  <div class="body">
+    <span class="label accent">Under-construction options</span>
+    <h1>{{ area }}, <em>Pune</em></h1>
+    <div class="sub">{{ count_words|capitalize }} projects{% if show_prices %}, from {{ min_price }} to {{ max_price }}{% endif %}. Possession from {{ poss_from }} to {{ poss_to }}.</div>
+    <div class="by">
+      {% if client %}<div><span class="label">Prepared for</span><b>{{ client }}</b></div>{% endif %}
+      <div><span class="label">Prepared by</span><b>{{ agent_name }}</b></div>
+      <div><span class="label">Order</span><b>{{ sort_label }}</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. At a glance -->
+<section class="page">
+  <div class="ov">
+    <span class="label accent">{{ area }} at a glance</span>
+    <h2>{{ count_words|capitalize }} projects to consider</h2>
+    <p class="intro">{{ intro }}</p>
+    <div class="stats">
+      <div><span class="label">Projects</span><b class="num">{{ projects|length }}</b></div>
+      {% if show_prices %}<div><span class="label">Prices</span><b class="num">{{ min_price }} – {{ max_price }}</b></div>{% else %}<div><span class="label">Towers</span><b class="num">{{ tower_total }}</b></div>{% endif %}
+      <div><span class="label">Possession</span><b class="num">{{ poss_from }} – {{ poss_to }}</b></div>
+      <div><span class="label">Homes</span><b>{{ bhk_range }}</b></div>
+    </div>
+    <table class="index">
+      {% for p in projects %}
+      <tr>
+        <td class="n">{{ "%02d"|format(loop.index) }}</td>
+        <td class="nm">{{ p.name }}<small>{{ p.developer_display }} · {{ p.locality }}</small></td>
+        <td class="r num">{% if show_prices %}From {{ p.from_label }}{% else %}{{ p.bhk_label }}{% endif %}</td>
+        <td class="r num" style="width:110px">{{ p.possession_label }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ foot(2) }}
+</section>
+
+<!-- 3. One page per project -->
+{% for p in projects %}
+<section class="page">
+  <div class="hero">
+    {% if p.images.hero %}<img src="img/{{ p.images.hero }}" style="object-position:{{ p.images.hero_pos }}" alt="">{% else %}<div style="width:100%;height:100%;background:var(--ultra)"></div>{% endif %}
+    <div class="tag"><span class="label" style="color:#EDE6D8">{{ "%02d"|format(loop.index) }} / {{ "%02d"|format(projects|length) }}</span><span class="label" style="color:#EDE6D8">{{ p.locality }}</span></div>
+  </div>
+  <div class="pj">
+    <div class="eyebrow"><span class="label accent">{{ p.developer_display }}</span></div>
+    <h2>{{ p.name }}</h2>
+    <div class="best">{{ p.tagline }}</div>
+    <div class="facts">
+      {% if show_prices %}<div><span class="label">From</span><b class="big num">{{ p.from_label }}</b></div>{% endif %}
+      <div><span class="label">Possession</span><b class="num">{{ p.possession_label }}</b></div>
+      {% for k, v in p.fact_cells %}<div><span class="label">{{ k }}</span><b class="num">{{ v }}</b></div>{% endfor %}
+      <div style="flex:1.45 1 0"><span class="label">MahaRERA</span><b class="sm num">{{ p.rera_label|safe }}</b></div>
+    </div>
+    {% if p.possession_note %}<p class="pnote">Possession by phase: {{ p.possession_note }}</p>{% endif %}
+    <div class="cols">
+      <div class="l">
+        <table class="homes">
+          <tr><th>Home</th><th class="r">Carpet sq.ft.</th>{% if show_prices %}<th class="r">All-in price</th>{% endif %}</tr>
+          {% for c in p.configs %}
+          <tr>
+            <td>{{ c.label }}{% if c.note %}<small>{{ c.note }}</small>{% endif %}</td>
+            <td class="r num">{{ c.size_label }}</td>
+            {% if show_prices %}<td class="r p num">{{ c.price_label }}</td>{% endif %}
+          </tr>
+          {% endfor %}
+        </table>
+        <div class="cnote">{% if p.config_note %}{{ p.config_note }} {% endif %}{% if show_prices %}Prices as on {{ p.price_date_label }}.{% endif %}</div>
+        {% if p.payment_plans or p.offer %}
+        <div class="plans" style="margin-top:18px">
+          <span class="label accent">Payment &amp; offers</span>
+          {% if p.offer %}<p>{{ p.offer }}</p>{% endif %}
+          {% if p.payment_plans %}<p>{{ p.payment_plans|join(" · ") }}</p><p class="dim">A construction-linked plan is also available.</p>{% endif %}
+        </div>
+        {% endif %}
+      </div>
+      <div class="side">
+        {% if p.images.second %}<img class="shot" src="img/{{ p.images.second }}" style="object-position:{{ p.images.second_pos }}" alt="">{% endif %}
+        <div>
+          <span class="label" style="display:block;margin-bottom:10px">Why it stands out</span>
+          <ul class="hl">{% for h in p.highlights %}<li>{{ h }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ foot(loop.index + 2) }}
+</section>
+{% endfor %}
+
+<!-- 4. Side by side -->
+<section class="page">
+  <div class="sum">
+    <span class="label accent">Side by side</span>
+    <h2>All {{ count_words }}, at a glance</h2>
+    <table class="st">
+      <tr><th style="width:26px"></th><th>Project</th><th>Homes</th>{% if show_prices %}<th class="r">From</th>{% endif %}<th class="r">Possession</th><th style="padding-left:16px">Best for</th></tr>
+      {% for p in projects %}
+      <tr>
+        <td class="accent">{{ "%02d"|format(loop.index) }}</td>
+        <td class="nm">{{ p.name }}<small>{{ p.developer_display }}</small></td>
+        <td>{{ p.bhk_label }}</td>
+        {% if show_prices %}<td class="r num">{{ p.from_label }}</td>{% endif %}
+        <td class="r num">{{ p.possession_label }}</td>
+        <td class="best" style="padding-left:16px">{{ p.tagline_short }}</td>
+      </tr>
+      {% endfor %}
+    </table>
+    <p class="legal">{% if show_prices %}All prices are all-inclusive, as shared by the developers on the dates shown on each page, and are subject to availability and change without notice. {% endif %}Carpet areas are as shared by the developers. Possession dates are the MahaRERA dates. Images are artists' impressions. This document is for information only and is not an offer or a contract.</p>
+  </div>
+  {{ foot(projects|length + 3) }}
+</section>
+
+<!-- 5. Back page -->
+<section class="page back">
+  {{ mark(150) }}
+  <span class="label" style="margin-top:18px;color:rgb(var(--light))">Real Estate</span>
+  <h3>See them <em>in person</em></h3>
+  <p class="dim" style="font:300 15px/1.6 var(--ui);max-width:420px;margin:0">Shortlist two or three, and we'll arrange the site visits and walk you through each one.</p>
+  <div class="who">
+    <span class="label accent">Book a site visit</span>
+    <b>{{ agent_name }}</b>
+    <div class="ph num">{{ agent_phone }}</div>
+  </div>
+</section>
+
+</body>
+</html>
