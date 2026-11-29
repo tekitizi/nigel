@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="{{ theme }}">
+<html lang="en" data-theme="{{ theme }}" data-size="{{ size }}">
 <head>
 <meta charset="utf-8">
 <title>{{ title }}</title>
@@ -114,6 +114,53 @@ body{font-family:var(--ui);color:rgb(var(--light));-webkit-print-color-adjust:ex
 .back .who{margin-top:34px;border-top:1px solid rgb(var(--accent)/.7);padding-top:18px;min-width:300px}
 .back .who b{display:block;font:400 22px/1.4 var(--display)}
 .back .who .ph{font:400 20px/1.6 var(--ui);letter-spacing:.06em}
+
+/* ── Text size: "large" (+20%) and "xl" (+35%, one photo, four highlights) ── */
+html[data-size=large] .label,html[data-size=xl] .label{font-size:12px}
+html[data-size=large] .foot,html[data-size=xl] .foot{font-size:10.5px}
+html[data-size=large] .hero{height:340px} html[data-size=large] .pj{top:286px}
+html[data-size=large] .pj h2{font-size:54px} html[data-size=large] .pj .best{font-size:23px}
+html[data-size=large] .facts b{font-size:17px} html[data-size=large] .facts b.big{font-size:24px} html[data-size=large] .facts b.sm{font-size:14px}
+html[data-size=large] .pnote,html[data-size=large] .cnote{font-size:13px}
+html[data-size=large] .homes th{font-size:11px} html[data-size=large] .homes td{font-size:16px;padding:9px 0} html[data-size=large] .homes td.p{font-size:16.5px} html[data-size=large] .homes td small{font-size:12px}
+html[data-size=large] .cols .side{width:300px;flex-basis:300px} html[data-size=large] .shot{height:150px}
+html[data-size=large] .hl li{font-size:15px;line-height:1.42;padding-bottom:10px} html[data-size=large] .hl li::before{top:8px}
+html[data-size=large] .plans p{font-size:15px}
+html[data-size=large] .ov .intro{font-size:17px} html[data-size=large] .stats b{font-size:23px}
+html[data-size=large] .index td{font-size:15.5px;padding:7px 0} html[data-size=large] .index td.nm{font-size:21px} html[data-size=large] .index td.nm small{font-size:13px}
+html[data-size=large] .st td{font-size:14px} html[data-size=large] .st td.nm{font-size:18px} html[data-size=large] .st td.best{font-size:15.5px} html[data-size=large] .legal{font-size:12px}
+html[data-size=large] .cover .sub{font-size:20px}
+
+html[data-size=xl] .hero{height:300px} html[data-size=xl] .pj{top:246px}
+html[data-size=xl] .pj h2{font-size:58px} html[data-size=xl] .pj .best{font-size:25px}
+html[data-size=xl] .facts b{font-size:18.5px} html[data-size=xl] .facts b.big{font-size:27px} html[data-size=xl] .facts b.sm{font-size:15px}
+html[data-size=xl] .pnote,html[data-size=xl] .cnote{font-size:14.5px}
+html[data-size=xl] .homes th{font-size:12px} html[data-size=xl] .homes td{font-size:18px;padding:10px 0} html[data-size=xl] .homes td.p{font-size:18.5px} html[data-size=xl] .homes td small{font-size:13px}
+html[data-size=xl] .shot{display:none} html[data-size=xl] .cols .side{width:290px;flex-basis:290px}
+html[data-size=xl] .hl li{font-size:16.5px;line-height:1.4;padding-bottom:12px} html[data-size=xl] .hl li::before{top:9px;width:7px;height:7px}
+html[data-size=xl] .hl li:nth-child(n+5){display:none}
+html[data-size=xl] .plans p{font-size:16.5px}
+html[data-size=xl] .ov .intro{font-size:18px} html[data-size=xl] .stats b{font-size:25px}
+html[data-size=xl] .index td{font-size:17px;padding:6px 0} html[data-size=xl] .index td.nm{font-size:22px} html[data-size=xl] .index td.nm small{font-size:13.5px}
+html[data-size=xl] .st td{font-size:15px;padding:8px 8px 8px 0} html[data-size=xl] .st td.nm{font-size:19px} html[data-size=xl] .st td.best{font-size:16.5px} html[data-size=xl] .legal{font-size:12.5px}
+html[data-size=xl] .cover .sub{font-size:21px}
+
+/* ── Head to head (only with --compare) ── */
+.cmp{padding:56px 48px 0}
+.cmp h2{font:300 44px/1.05 var(--display);margin:10px 0 20px}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp th.lab,.cmp td.lab{width:120px;text-align:left;vertical-align:top;font:500 11px/1.3 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:rgb(var(--light)/.62);padding:10px 10px 9px 0;border-bottom:1px solid rgb(var(--light)/.13)}
+.cmp td.lab.diff{box-shadow:inset 2px 0 0 rgb(var(--accent));padding-left:10px}
+.cmp td.v{vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid rgb(var(--light)/.13);font:300 15.5px/1.35 var(--ui)}
+.cmp td.v small{display:block;font:300 12.5px/1.4 var(--ui);color:rgb(var(--light)/.66);margin-top:2px}
+.cmp td.v b{font-weight:400}
+.cmp .head td{padding:0 14px 12px 0;vertical-align:top;border-bottom:1px solid rgb(var(--light)/.42)}
+.cmp .head img{width:100%;height:104px;object-fit:cover;display:block;margin-bottom:10px}
+.cmp .head .nm{font:400 22px/1.1 var(--display);min-height:48px}
+.cmp .head .dv{font:500 10.5px/1.4 var(--ui);letter-spacing:.16em;text-transform:uppercase;color:rgb(var(--accent));margin-top:4px}
+.cmp td.best{font:italic 400 17px/1.3 var(--display);color:rgb(var(--accent))}
+.cmp td.v.pay{font-size:13.5px}
+.cmp ul{margin:0;padding:0 0 0 16px} .cmp li{margin:0 0 5px;font:300 13.5px/1.4 var(--ui)}
 </style>
 </head>
 <body>
@@ -224,6 +271,23 @@ body{font-family:var(--ui);color:rgb(var(--light));-webkit-print-color-adjust:ex
 </section>
 {% endfor %}
 
+
+{% if compare %}
+<!-- Head to head (only when asked) -->
+<section class="page">
+  <div class="cmp">
+    <span class="label accent">Head to head</span>
+    <h2>{{ ["","","Two","Three"][compare|length] }} projects, head to head</h2>
+    <table>
+      <tr class="head"><td class="lab"></td>{% for p in compare %}<td>{% if p.images.hero %}<img src="img/{{ p.images.hero }}" style="object-position:{{ p.images.hero_pos }}" alt="">{% endif %}<div class="nm">{{ p.name }}</div><div class="dv">{{ p.developer_display }}</div></td>{% endfor %}</tr>
+      {% for row in compare_rows %}
+      <tr><td class="lab{% if row.diff %} diff{% endif %}">{{ row.label }}</td>{% for c in row.cells %}<td class="v{% if row.cls %} {{ row.cls }}{% endif %}">{{ c|safe }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </table>
+  </div>
+  {{ foot(projects|length + 3) }}
+</section>
+{% endif %}
 <!-- 4. Side by side -->
 <section class="page">
   <div class="sum">

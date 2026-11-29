@@ -120,6 +120,39 @@ def prepare(p, extra):
     return p
 
 
+def compare_table(ps, show_prices=True):
+    """Rows for the head-to-head page. A row is marked (bronze rule) when the projects differ."""
+    import html as h
+    rows = []
+
+    def add(label, cells, cls=None):
+        plain = [re.sub(r"<[^>]+>", "", c) for c in cells]
+        rows.append({"label": label, "cells": cells, "cls": cls, "diff": len(set(plain)) > 1})
+
+    if show_prices:
+        add("All-in from", [f"<b>{p['from_label']}</b>" for p in ps])
+    # One row per BHK size offered by any of them: cheapest price and the size range
+    bhks = sorted({x for p in ps for x in bhk_numbers(p)})
+    for n in bhks:
+        cells = []
+        for p in ps:
+            cs = [c for c in p["configs"] if (m := re.match(r"([\d.]+)\s*BHK", c["label"])) and float(m.group(1)) == n]
+            if not cs:
+                cells.append("—"); continue
+            lo = min(c["size_min"] or 0 for c in cs); hi = max(c["size_max"] or c["size_min"] or 0 for c in cs)
+            size = f"{int(lo):,}" if lo == hi else f"{int(lo):,}–{int(hi):,}"
+            price = f"from {rupees(min(c['price_min'] for c in cs))}" if show_prices else ""
+            cells.append(f"{price}<small>{size} sq.ft.</small>" if price else f"{size} sq.ft.")
+        add(f"{fmt_bhk(n)} BHK", cells)
+    add("Possession", [p["possession_label"] + (f"<small>{h.escape(p['possession_note'])}</small>" if p.get("possession_note") else "") for p in ps])
+    add("MahaRERA", [h.escape(p.get("rera") or "—").replace(", ", "<br>") for p in ps])
+    add("Land", [f"{p['land_acres']:g} acres" if p.get("land_acres") else (h.escape(p.get("open_space") or "—")) for p in ps])
+    add("Towers", [f"{p['towers']}" + (f" · {p['storeys']} floors" if p.get("storeys") else "") if p.get("towers") else "—" for p in ps])
+    add("Payment", [h.escape(" · ".join(filter(None, [p.get("offer")] + list(p.get("payment_plans") or [])))) or "Construction-linked" for p in ps], cls="pay")
+    add("Best for", [h.escape(p["tagline_short"]) for p in ps], cls="best")
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default=str(HERE / "data/db.json"))
@@ -133,7 +166,9 @@ def main():
     ap.add_argument("--client", help="'Prepared for' name on the cover")
     ap.add_argument("--reasons", help="JSON file {slug: 'why it suits this client'}; replaces 'Best for' lines")
     ap.add_argument("--theme", default="forest", choices=["forest", "daylight"])
+    ap.add_argument("--size", default="xl", choices=["regular", "large", "xl"], help="text size")
     ap.add_argument("--hide-prices", action="store_true")
+    ap.add_argument("--compare", help="2-3 comma-separated slugs: add a head-to-head page (only when Ajay asks)")
     ap.add_argument("--include-unregistered", action="store_true", help="never for client sheets")
     ap.add_argument("--allow-old-export", action="store_true")
     ap.add_argument("--edition", default=datetime.date.today().strftime("%B %Y"))
@@ -204,9 +239,21 @@ def main():
     n = len(projects)
     cover = next((p for p in projects if p["images"]["hero"]), projects[0])
 
+    compare, compare_rows = [], []
+    if a.compare:
+        want = [s.strip() for s in a.compare.split(",") if s.strip()]
+        by = {p["slug"]: p for p in projects}
+        if not 2 <= len(want) <= 3:
+            sys.exit("--compare takes 2 or 3 projects.")
+        missing = [s for s in want if s not in by]
+        if missing:
+            sys.exit(f"--compare: not in this sheet: {', '.join(missing)} (add them to --only or loosen the filters)")
+        compare = [by[s] for s in want]
+        compare_rows = compare_table(compare, show_prices=not a.hide_prices)
+
     light = a.theme == "daylight"
     ctx = dict(
-        title=f"OVI · {area} options · {a.edition}", theme=a.theme,
+        title=f"OVI · {area} options · {a.edition}", theme=a.theme, size=a.size,
         ink="#1B2A22" if light else "#EDE6D8", ink_soft="rgba(27,42,34,.7)" if light else "rgba(237,230,216,.7)",
         area=area, edition=a.edition, client=a.client, agent_name=AGENT["name"], agent_phone=AGENT["phone"],
         projects=projects, count_words=WORDS[n] if n < len(WORDS) else str(n),
@@ -215,6 +262,7 @@ def main():
         bhk_range=f"{fmt_bhk(b[0])} to {fmt_bhk(b[-1])} BHK" if b else "",
         tower_total=sum(p.get("towers") or 0 for p in projects) or "—",
         sort_label=SORT_LABELS[a.sort], show_prices=not a.hide_prices,
+        compare=compare, compare_rows=compare_rows,
         cover_img=cover["images"]["hero"], cover_pos=cover["images"]["hero_pos"],
         intro=(INTROS.get(area, f"Under-construction homes in {area}.") +
                (" These are the projects we recommend here, with all-inclusive prices from the developers."
